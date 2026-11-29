@@ -45,13 +45,14 @@
       # Helper function to create home configurations with profiles
       mkHomeConfig = { system, username, gitEmail, profile ? "full"
         , headless ? false
+        , mashAgentForward ? false
         , pinentry ? null
         , homeDirectory ? (if (mkPkgs system).stdenv.isDarwin then "/Users/${username}" else "/home/${username}")
         , homeModule ? (./. + "/home/users/${username}/home.nix")
       }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = mkPkgs system;
-          extraSpecialArgs = {inherit inputs outputs username homeDirectory gitEmail profile headless pinentry;};
+          extraSpecialArgs = {inherit inputs outputs username homeDirectory gitEmail profile headless mashAgentForward pinentry;};
           modules = [
             homeModule
           ];
@@ -215,6 +216,16 @@
             username = "crdant";
             profile = "full";
             headless = true;
+            inherit (userConfigs.crdant) gitEmail;
+          };
+
+          # The Mac that holds mash's gpg-agent sockets for Rex sessions
+          # there (see home/users/crdant/home.nix). pisco has its own YubiKey.
+          "crdant@aguardiente" = mkHomeConfig {
+            system = "aarch64-darwin";
+            username = "crdant";
+            profile = "full";
+            mashAgentForward = true;
             inherit (userConfigs.crdant) gitEmail;
           };
 
