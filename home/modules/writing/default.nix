@@ -3,6 +3,8 @@
 {
   home.packages = with pkgs; [
     pandoc
+    # pdftotext, pdftoppm, pdfinfo, etc. -- what PDF-reading tools expect to find
+    poppler-utils
     readwise-cli
     unstable.rumdl
     texlive.combined.scheme-small

@@ -4,14 +4,6 @@ let
   homebrewConfig = lib.optionalAttrs supportsHomebrew {
     homebrew = {
       enable = true;
-      taps = [
-        { name = "chainguard-dev/tap"; trusted = true; }
-      ];
-      brews = [
-        "calicoctl"
-        "chainguard-dev/tap/chainctl"
-        "dagger"
-      ];
       masApps = {
         "TestFlight" = 899247664;
         # "Xcode" = 497799835;

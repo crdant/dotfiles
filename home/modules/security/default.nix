@@ -1,8 +1,16 @@
-{ inputs, outputs, options, config, pkgs, lib, gitEmail, headless ? false, secretsFile ? null, ... }:
+{ inputs, outputs, options, config, pkgs, lib, gitEmail, headless ? false, pinentry ? null, secretsFile ? null, ... }:
 
 let
   isDarwin = pkgs.stdenv.isDarwin;
   isLinux = pkgs.stdenv.isLinux;
+
+  # Pinentry from the home config (mkHomeConfig's `pinentry` in flake.nix), a
+  # function from pkgs to the package; crdant@pisco uses curses since it's
+  # mostly reached over SSH.
+  pinentryPackage =
+    if pinentry != null then pinentry pkgs
+    else if isDarwin then pkgs.pinentry_mac
+    else pkgs.pinentry-curses;
 in {
   imports = [
     inputs._1password-shell-plugins.hmModules.default
@@ -16,6 +24,7 @@ in {
         unstable.snyk
         sops
         syft
+        trufflehog
         tunnelmanager
         # yubico-pam
         yubico-piv-tool
@@ -139,7 +148,7 @@ in {
         max-cache-ttl 7200
         default-cache-ttl-ssh 600
         max-cache-ttl-ssh 7200
-        pinentry-program ${pkgs.pinentry_mac}/bin/pinentry-mac
+        pinentry-program ${lib.getExe pinentryPackage}
         scdaemon-program ${pkgs.gnupg}/libexec/scdaemon
       '';
     })
@@ -164,7 +173,7 @@ in {
     maxCacheTtl = 7200;
     defaultCacheTtlSsh = 600;
     maxCacheTtlSsh = 7200;
-    pinentry.package = pkgs.pinentry-curses;
+    pinentry.package = pinentryPackage;
   };
 
   # GUI apps get SSH_AUTH_SOCK from the launchd session env (the desktop module's
