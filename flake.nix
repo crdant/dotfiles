@@ -45,12 +45,13 @@
       # Helper function to create home configurations with profiles
       mkHomeConfig = { system, username, gitEmail, profile ? "full"
         , headless ? false
+        , pinentry ? null
         , homeDirectory ? (if (mkPkgs system).stdenv.isDarwin then "/Users/${username}" else "/home/${username}")
         , homeModule ? (./. + "/home/users/${username}/home.nix")
       }:
         home-manager.lib.homeManagerConfiguration {
           pkgs = mkPkgs system;
-          extraSpecialArgs = {inherit inputs outputs username homeDirectory gitEmail profile headless;};
+          extraSpecialArgs = {inherit inputs outputs username homeDirectory gitEmail profile headless pinentry;};
           modules = [
             homeModule
           ];
@@ -214,6 +215,15 @@
             username = "crdant";
             profile = "full";
             headless = true;
+            inherit (userConfigs.crdant) gitEmail;
+          };
+
+          # Mostly used over SSH, so PIN prompts go to the terminal.
+          "crdant@pisco" = mkHomeConfig {
+            system = "aarch64-darwin";
+            username = "crdant";
+            profile = "full";
+            pinentry = pkgs: pkgs.pinentry-curses;
             inherit (userConfigs.crdant) gitEmail;
           };
         };
