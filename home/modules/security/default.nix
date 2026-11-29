@@ -24,6 +24,7 @@ in {
         unstable.snyk
         sops
         syft
+        trufflehog
         tunnelmanager
         # yubico-pam
         yubico-piv-tool
