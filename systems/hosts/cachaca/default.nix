@@ -9,6 +9,7 @@
   homebrew = {
     casks = [
       "granola"
+      "hyperframes"
       "webex"
     ];
   };
