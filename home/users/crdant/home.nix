@@ -8,7 +8,8 @@ let
   # the YubiKey. It authenticates with a forward-only key held in 1Password
   # ("mash agent forward", Private vault) so reconnects don't need the YubiKey;
   # mash only accepts that key for port forwarding (see crdant.nix). Enabled
-  # only by the host-qualified crdant@aguardiente config in flake.nix.
+  # only by the host-qualified crdant@aguardiente and crdant@cachaca configs
+  # in flake.nix.
   #
   # Uses its own ssh config (-F) so the interactive `Match host mash` stanzas
   # in config.d don't add their own forwards or swap the identity agent.

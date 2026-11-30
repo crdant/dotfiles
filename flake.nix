@@ -219,9 +219,19 @@
             inherit (userConfigs.crdant) gitEmail;
           };
 
-          # The Mac that holds mash's gpg-agent sockets for Rex sessions
-          # there (see home/users/crdant/home.nix). pisco has its own YubiKey.
+          # The Macs that hold mash's gpg-agent sockets for Rex sessions
+          # there (see home/users/crdant/home.nix). mash's sshd unlinks a
+          # stale socket on bind, so whichever Mac connected most recently
+          # owns it. pisco has its own YubiKey.
           "crdant@aguardiente" = mkHomeConfig {
+            system = "aarch64-darwin";
+            username = "crdant";
+            profile = "full";
+            mashAgentForward = true;
+            inherit (userConfigs.crdant) gitEmail;
+          };
+
+          "crdant@cachaca" = mkHomeConfig {
             system = "aarch64-darwin";
             username = "crdant";
             profile = "full";
