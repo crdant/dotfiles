@@ -97,6 +97,7 @@
           specialArgs = {inherit inputs outputs;};
           modules = [
             inputs.sops-nix.nixosModules.sops
+            inputs.rex.nixosModules.default
             ./systems/hosts/mash/default.nix
             ./home/users/crdant/crdant.nix
           ];
@@ -105,6 +106,7 @@
           system = "aarch64-linux";
           specialArgs = {inherit inputs outputs;};
           modules = [ 
+            inputs.rex.nixosModules.default
             ./systems/hosts/sochu/default.nix
             ./systems/hosts/sochu/nixos.nix
             ./home/users/crdant/crdant.nix
