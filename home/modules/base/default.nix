@@ -78,7 +78,6 @@ in {
       rust-petname
       sd
       sipcalc
-      smug
       tcptraceroute
       zsh-completions
     ] ++ lib.optionals (lib.meta.availableOn pkgs.stdenv.hostPlatform pkgs.rar) [
@@ -381,10 +380,6 @@ in {
   xdg = {
     enable = true;
     configFile = {
-      "smug" = {
-        source = ./config/smug;
-        recursive = true;
-      };
     } // lib.optionalAttrs isDarwin {
     } // lib.optionalAttrs isLinux {
       "glow/glow.yml" = {

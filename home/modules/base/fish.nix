@@ -141,32 +141,6 @@ in {
       tmux-has-session = ''
         tmux has-session -t $argv[1] 2>/dev/null
       '';
-
-      smug-session = ''
-        set -l session $argv[1]
-
-        if not test -d "$XDG_RUNTIME_DIR/ssh"
-          mkdir -p "$XDG_RUNTIME_DIR/ssh"
-        end
-        if test -n "$SSH_AUTH_SOCK" \
-            -a "$SSH_AUTH_SOCK" != "$XDG_RUNTIME_DIR/ssh/s.ssh-agent.smug-$session"
-          ln -sf (readlink -f "$SSH_AUTH_SOCK") "$XDG_RUNTIME_DIR/ssh/s.ssh-agent.smug-$session"
-          set -gx SSH_AUTH_SOCK "$XDG_RUNTIME_DIR/ssh/s.ssh-agent.smug-$session"
-        end
-        if test -f (pwd)/.smug.yml
-          smug start
-        else
-          smug start $session
-        end
-      '';
-
-      fullscreen = ''
-        smug-session fullscreen
-      '';
-
-      window = ''
-        smug-session window
-      '';
     };
   };
 }

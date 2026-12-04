@@ -112,32 +112,6 @@ in {
           session=$1
           tmux has-session -t $session 2>/dev/null
         }
-
-        function smug-session() {
-          session=$1
-
-          if [[ ! -d "$XDG_RUNTIME_DIR/ssh" ]]; then
-            mkdir -p "$XDG_RUNTIME_DIR/ssh"
-          fi
-          if [[ -n "$SSH_AUTH_SOCK" \
-             && "$SSH_AUTH_SOCK" != "$XDG_RUNTIME_DIR/ssh/s.ssh-agent.smug-$session" ]]; then
-            ln -sf $(readlink -f "$SSH_AUTH_SOCK") "$XDG_RUNTIME_DIR/ssh/s.ssh-agent.smug-$session"
-            export SSH_AUTH_SOCK="$XDG_RUNTIME_DIR/ssh/s.ssh-agent.smug-$session"
-          fi
-          if [[ -f $(pwd)/.smug.yml ]]; then
-            smug start
-          else
-            smug start $session
-          fi
-        }
-
-        function fullscreen() {
-          smug-session fullscreen
-        }
-
-        function window() {
-          smug-session window
-        }
       '')
     ];
 
