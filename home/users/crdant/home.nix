@@ -10,8 +10,8 @@ let
   # mash only accepts that key for port forwarding (see crdant.nix). Enabled
   # only by the host-qualified crdant@aguardiente config in flake.nix.
   #
-  # Uses its own ssh config (-F) so the interactive `Match host mash` stanzas
-  # in config.d don't add their own forwards or swap the identity agent.
+  # Uses its own ssh config (-F) so the interactive ssh settings for mash (its
+  # identity agent and the config.d Match stanzas) don't apply.
   mashForwardKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJKKvErX/YWtyx/K7H/PoOE5A+4qW0DZvLXFmqY+HQtL";
   gnupgDir = "${config.home.homeDirectory}/.gnupg";
   mashForwardConfig = pkgs.writeText "mash-agent-forward.ssh_config" ''
