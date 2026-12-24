@@ -14,6 +14,7 @@
       "granola"
       "hyperframes"
       "keycard"
+      "teamwork-graph-cli"
       "webex"
     ];
   };
