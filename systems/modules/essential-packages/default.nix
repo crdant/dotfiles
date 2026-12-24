@@ -12,6 +12,11 @@ let
         "tccutil"
         "watch"
       ];
+      # the cask is signed by the developer, so macOS keeps its Accessibility
+      # grant across updates; the ad-hoc-signed nixpkgs build loses it
+      casks = [
+        "espanso"
+      ];
       masApps = {
         "Yubico Authenticator" = 1497506650;
       };

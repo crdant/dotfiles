@@ -24,18 +24,16 @@ in
       { name = "openclaw/tap"; trusted = true; }
     ];
     brews = [
-      "ampcode"
+      "ampcode/tap/ampcode"
       "cloudflare-wrangler"
       "gogcli"
       "hey"
-      "peekaboo"
       "summarize"
       "swiftformat"
       "xcode-build-server"
       "xcodegen"
     ];
     casks = [
-      "arc"
       "beeper"
       "claude"
       "discord"
