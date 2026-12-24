@@ -6,11 +6,12 @@ let
 in {
   home = {
     packages = with pkgs; [
-      govc
       knot-dns
-      minio-client
       powershell
+      regctl
       seaweedfs
+      talosctl
+      trivy
     ] ++ lib.optionals isDarwin [
       tart
     ];
