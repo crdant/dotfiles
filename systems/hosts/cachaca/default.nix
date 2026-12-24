@@ -6,15 +6,10 @@
 
   nix.enable = false;
 
-   homebrew = {
-     taps = [
-       { name = "keycardai/tap"; trusted = true; }
-     ];
-     casks = [
+  homebrew = {
+    casks = [
       "granola"
       "hyperframes"
-      "keycard"
-      "teamwork-graph-cli"
       "webex"
     ];
   };
