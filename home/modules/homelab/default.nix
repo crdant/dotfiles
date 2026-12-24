@@ -12,6 +12,7 @@ in {
       seaweedfs
       talosctl
       trivy
+      zli
     ] ++ lib.optionals isDarwin [
       tart
     ];
