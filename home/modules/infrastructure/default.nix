@@ -10,13 +10,18 @@ in {
       cloudflared
       doggo
       leftovers
+      oidc-agent
       # unstable.packer
       restic
       talosctl
-      terraform
+      opentofu
       terraform-lsp
-      vault
+      openbao
     ];
+
+    sessionVariables = { 
+      OIDC_SOCK = "$XDG_RUNTIME_DIR/oidc-agent.sock";
+    };
   };
   
   programs = {
@@ -35,6 +40,14 @@ in {
           "terraform"
         ];
       };
+    };
+  };
+  
+  systemd = lib.mkIf isLinux {
+    user.services.oidc-agent = {
+      Unit.Description = "OIDC agent";
+      Service.ExecStart = "${pkgs.oidc-agent}/bin/oidc-agent --console --bind_address=%t/oidc-agent.sock";
+      Install.WantedBy = [ "default.target" ];
     };
   };
   
