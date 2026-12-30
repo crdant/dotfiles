@@ -15,6 +15,8 @@ rec {
 
   kubectl-refresh-config = pkgs.callPackage ./kubectl-refresh-config { };
 
+  zli = pkgs.callPackage ./zli { };
+
   flac2aac = pkgs.callPackage ./flac2aac { };
   shn2aac = pkgs.callPackage ./shn2aac { };
 

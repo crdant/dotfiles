@@ -9,7 +9,6 @@ in {
     apko
     crane
     docker-client
-    docker-credential-helpers
     imgpkg
     unstable.ko
     melange
@@ -18,6 +17,7 @@ in {
     trivy
   ] ++ lib.optionals isDarwin [
     container
+    docker-credential-helpers
     unstable.colima
   ] ++ lib.optionals isLinux [
     nerdctl

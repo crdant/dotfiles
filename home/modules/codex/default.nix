@@ -54,18 +54,6 @@ in
       default = sharedMcp;
       description = "MCP servers configuration for Codex";
     };
-
-    plugins = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-      description = "Codex plugins to install";
-    };
-
-    skills = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [];
-      description = "Codex skills to enable";
-    };
   };
 
   config = {
@@ -119,18 +107,13 @@ CODEX_AGENTS_EOF
         bunx = "${pkgs.bun}/bin/bunx";
       in lib.hm.dag.entryAfter [ "writeBoundary" "installPackages" ] ''
         if [[ -v DRY_RUN ]]; then
-          echo "Would register the Compound Engineering marketplace and install ${toString (lib.length cfg.plugins)} codex plugins"
+          echo "Would register the Compound Engineering marketplace and install its codex agents"
         else
           # Register Compound Engineering marketplace if not already registered
           ${codex} plugin marketplace add EveryInc/compound-engineering-plugin || true
 
           # Install compound-engineering agents (idempotent)
           ${bunx} @every-env/compound-plugin install compound-engineering --to codex
-
-          # Install plugins listed in config (idempotent through codex TUI)
-          ${lib.concatStringsSep "\n" (map (plugin: ''
-            ${codex} plugin install ${lib.escapeShellArg plugin}
-          '') cfg.plugins)}
         fi
       '';
     };
