@@ -35,12 +35,12 @@
     # its macOS metadata out as ._* files inside the bundle, which breaks the
     # code signature, so remove them.
     bartender = final.unstable.bartender.overrideAttrs (finalAttrs: old: {
-      version = "7.2.0";
+      version = "7.3.0";
       src = final.fetchzip {
         url = "https://downloads.macbartender.com/Bartender7/updates/${
           builtins.replaceStrings [ "." ] [ "-" ] finalAttrs.version
         }/Bartender%207.zip";
-        hash = "sha256-8+tADl0QV1uji3iBs3iJq08wiRWfPQaadwW62KEqoh0=";
+        hash = "sha256-5DPUTy94UvBbN0Pay9I7x/wGc3FqWaKAjy7MGuhsRCI=";
         postFetch = ''
           find "$out" -name '._*' -delete
         '';
